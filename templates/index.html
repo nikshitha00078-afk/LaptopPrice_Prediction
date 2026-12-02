@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laptop Price Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Laptop Price Prediction</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#predict">Predict Price</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+
+    <section class="hero" id="home">
+
+        <div>
+            <p class="subtitle">MACHINE LEARNING PROJECT</p>
+
+            <h1>Predict Your Laptop Price</h1>
+
+            <p>
+                Enter your laptop specifications and estimate
+                the price using Random Forest Regression.
+            </p>
+
+            <a href="#predict" class="button">Get Started</a>
+        </div>
+
+        <div class="laptop">💻</div>
+
+    </section>
+
+
+    <section class="prediction" id="predict">
+
+        <h2>Laptop Details</h2>
+
+        <p class="description">
+            Select your laptop details below.
+        </p>
+
+
+        {% if predicted_price is not none %}
+
+        <div class="result">
+            <h3>Predicted Laptop Price</h3>
+
+            <p class="price">
+                ₹ {{ "{:,.2f}".format(predicted_price) }}
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <form method="POST" action="/">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Laptop Brand</label>
+
+                    <select name="brand" required>
+                        {% for item in options.brand %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('brand') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Processor Brand</label>
+
+                    <select name="processor_brand" required>
+                        {% for item in options.processor_brand %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('processor_brand') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Processor Name</label>
+
+                    <select name="processor_name" required>
+                        {% for item in options.processor_name %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('processor_name') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>RAM</label>
+
+                    <select name="ram_gb" required>
+                        {% for item in options.ram_gb %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('ram_gb') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>RAM Type</label>
+
+                    <select name="ram_type" required>
+                        {% for item in options.ram_type %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('ram_type') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>SSD Capacity</label>
+
+                    <select name="ssd" required>
+                        {% for item in options.ssd %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('ssd') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>HDD Capacity</label>
+
+                    <select name="hdd" required>
+                        {% for item in options.hdd %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('hdd') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Operating System</label>
+
+                    <select name="os" required>
+                        {% for item in options.os %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('os') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Operating System Bit</label>
+
+                    <select name="os_bit" required>
+                        {% for item in options.os_bit %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('os_bit') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Graphics Card</label>
+
+                    <select name="graphic_card_gb" required>
+                        {% for item in options.graphic_card_gb %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('graphic_card_gb') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Warranty</label>
+
+                    <select name="warranty" required>
+                        {% for item in options.warranty %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('warranty') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Touchscreen</label>
+
+                    <select name="Touchscreen" required>
+                        {% for item in options.Touchscreen %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('Touchscreen') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Rating</label>
+
+                    <select name="rating" required>
+                        {% for item in options.rating %}
+                        <option value="{{ item }}"
+                        {% if request.form.get('rating') == item %}
+                        selected
+                        {% endif %}>
+                            {{ item }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Number of Ratings</label>
+
+                    <input type="number"
+                           name="Number_of_Ratings"
+                           min="0"
+                           value="{{ request.form.get('Number_of_Ratings', 65) }}"
+                           required>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Number of Reviews</label>
+
+                    <input type="number"
+                           name="Number_of_Reviews"
+                           min="0"
+                           value="{{ request.form.get('Number_of_Reviews', 5) }}"
+                           required>
+                </div>
+
+            </div>
+
+
+            <button type="submit" class="predict-button">
+                Predict Laptop Price
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="about" id="about">
+
+        <h2>About This Project</h2>
+
+        <p>
+            This project uses a Random Forest Regression model
+            to estimate laptop prices based on laptop specifications,
+            ratings, and reviews.
+        </p>
+
+    </section>
+
+
+    <footer>
+        <p>Laptop Price Prediction | BCA Machine Learning Project</p>
+    </footer>
+
+</body>
+
+</html>
